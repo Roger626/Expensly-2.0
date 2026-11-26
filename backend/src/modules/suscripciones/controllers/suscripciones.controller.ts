@@ -13,9 +13,9 @@ import { PlanConfig } from '../interfaces/plan-config';
 
 /** Plan-price mapping: server-authoritative — client monto is never trusted. */
 const PLAN_PRICES: Record<string, PlanConfig> = {
-  basic: { name: 'Plan Basic - Expensly', price_usd: 1, features_dummy: [] },
-  pro: { name: 'Plan Pro - Expensly', price_usd: 5, features_dummy: [] },
-  premium: { name: 'Plan Premium - Expensly', price_usd: 10, features_dummy: [] },
+  basic: { name: 'Plan Básico - Expensly', price_usd: 15, features_dummy: [] },
+  pro: { name: 'Plan Profesional - Expensly', price_usd: 50, features_dummy: [] },
+  premium: { name: 'Plan Empresarial - Expensly', price_usd: 99.99, features_dummy: [] },
 };
 
 /**

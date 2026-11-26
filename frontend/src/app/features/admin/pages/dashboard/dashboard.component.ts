@@ -1,4 +1,6 @@
 import { Component, DestroyRef, OnInit, computed, inject, signal } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { environment } from '../../../../../environments/environment';
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
@@ -40,6 +42,9 @@ export class AdminDashboardPageComponent implements OnInit {
   private readonly auth = inject(AuthService);
   private readonly toast = inject(ToastService);
   private readonly destroyRef = inject(DestroyRef);
+  private readonly http = inject(HttpClient);
+  /** KPIs del Informe §9.1 medidos en la plataforma (últimos 30 días). */
+  readonly kpis = signal<{ facturasProcesadas: number; tiempoPromedioSeg: number | null; respuestasCsat: number; csatPct: number | null } | null>(null);
 
   // helpers para la plantilla
   readonly money = money;
@@ -222,7 +227,11 @@ export class AdminDashboardPageComponent implements OnInit {
     this.applyPreset('30d');
     this.facade.categorias.load();
     this.facade.facturas.loadAll();
-    if (this.isAdmin()) this.facade.usuarios.loadAll();
+    if (this.isAdmin()) {
+      this.facade.usuarios.loadAll();
+      this.http.get<NonNullable<ReturnType<typeof this.kpis>>>(`${environment.apiUrl}/auditoria/kpis`)
+        .subscribe({ next: (k) => this.kpis.set(k), error: () => {} });
+    }
 
     interval(REFRESH_MS).pipe(takeUntilDestroyed(this.destroyRef)).subscribe(() => {
       if (!document.hidden) this.load();

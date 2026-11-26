@@ -46,6 +46,7 @@ async function bootstrap() {
     'http://localhost:4200',
     'http://localhost:3000',
     process.env.FRONTEND_URL,
+    process.env.LANDING_URL, // widget del chatbot si el landing vive en otro dominio
   ].filter(Boolean);
 
   app.enableCors({

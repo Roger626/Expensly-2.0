@@ -144,3 +144,11 @@
 @media (prefers-reduced-motion: reduce) {
   .spin { animation: none; }
 }
+
+/* KPIs del plan estratégico */
+.kpis { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+.kpis > div { display: grid; gap: 2px; }
+.kpis dt { font-size: 13px; color: var(--muted, #5F6368); }
+.kpis dd { margin: 0; font-size: 28px; font-weight: 800; color: var(--ink, #202124); }
+.kpis dd.ok { color: var(--ok, #1E8E3E); }
+.kpis span { font-size: 12px; color: var(--muted, #5F6368); }

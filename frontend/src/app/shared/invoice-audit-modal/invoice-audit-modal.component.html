@@ -91,6 +91,21 @@
           </div>
         }
 
+        @if (historial.length) {
+          <section class="ui-history" aria-label="Historial de la factura">
+            <h3>Historial</h3>
+            <ol>
+              @for (h of historial; track $index) {
+                <li>
+                  <b>{{ h.usuarios?.nombre_completo || 'Usuario eliminado' }}</b> · {{ accionLabel(h.accion) }}
+                  @if (h.detalle?.motivo) { <span>: «{{ h.detalle?.motivo }}»</span> }
+                  <time class="num">{{ longDate(h.fecha) }}</time>
+                </li>
+              }
+            </ol>
+          </section>
+        }
+
         @if (showRejectForm) {
           <form class="ui-review__form" (ngSubmit)="onRejectConfirm()">
             <label class="ui-label" for="audit-motivo">Motivo del rechazo</label>

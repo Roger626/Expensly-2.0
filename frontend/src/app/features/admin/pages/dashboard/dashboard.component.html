@@ -236,6 +236,33 @@
     </ul>
   </section>
 
+  @if (kpis(); as k) {
+    <section class="ui-panel" aria-labelledby="kpi-title">
+      <div class="ui-panel__head">
+        <div>
+          <h2 id="kpi-title">Calidad del servicio</h2>
+          <p>Últimos 30 días · metas del plan estratégico</p>
+        </div>
+      </div>
+      <dl class="kpis">
+        <div>
+          <dt>Tiempo promedio por factura</dt>
+          <dd class="num" [class.ok]="k.tiempoPromedioSeg !== null && k.tiempoPromedioSeg <= 15">
+            {{ k.tiempoPromedioSeg === null ? '—' : k.tiempoPromedioSeg + ' s' }}
+          </dd>
+          <span>Meta ≤ 15 s · {{ k.facturasProcesadas }} procesadas</span>
+        </div>
+        <div>
+          <dt>Satisfacción (CSAT)</dt>
+          <dd class="num" [class.ok]="k.csatPct !== null && k.csatPct >= 85">
+            {{ k.csatPct === null ? '—' : k.csatPct + ' %' }}
+          </dd>
+          <span>Meta ≥ 85 % · {{ k.respuestasCsat }} respuestas</span>
+        </div>
+      </dl>
+    </section>
+  }
+
   <!-- Actividad reciente -->
   <section class="ui-panel" aria-labelledby="rc-title">
     <div class="ui-panel__head">

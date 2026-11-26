@@ -1,3 +1,4 @@
+import { AuditoriaService } from '../../auditoria/auditoria.service';
 import { Test, TestingModule } from '@nestjs/testing';
 import { RegistroGastosController } from './registro-gastos.controller';
 import { RegistroGastosService } from '../services/registro-gastos.service';
@@ -31,6 +32,7 @@ describe('RegistroGastosController — Dashboard Endpoints', () => {
       providers: [
         { provide: RegistroGastosService, useValue: serviceMock },
         { provide: 'EXPORT_STRATEGY', useValue: {} },
+        { provide: AuditoriaService, useValue: { registrar: jest.fn() } },
         Reflector,
       ],
     })

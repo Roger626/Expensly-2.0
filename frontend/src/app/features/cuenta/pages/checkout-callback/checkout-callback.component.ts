@@ -86,9 +86,9 @@ export class CheckoutCallbackComponent implements OnInit {
 
   private planLabel(plan: string): string {
     const map: Record<string, string> = {
-      basic: 'Basic',
-      pro: 'Pro',
-      premium: 'Premium',
+      basic: 'Básico',
+      pro: 'Profesional',
+      premium: 'Empresarial',
     };
     return map[plan] || plan;
   }

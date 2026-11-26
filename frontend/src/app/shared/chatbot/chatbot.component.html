@@ -1,0 +1,57 @@
+<button #fab type="button" class="fab" (click)="toggle()"
+        [attr.aria-expanded]="open()" aria-controls="chatbot-panel"
+        [attr.aria-label]="open() ? 'Cerrar asistente' : 'Abrir asistente de ayuda'">
+  @if (open()) {
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+  } @else {
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+  }
+</button>
+
+@if (open()) {
+  <section class="panel" id="chatbot-panel" role="dialog" aria-label="Asistente de Expensly">
+    <header>
+      <b>Asistente Expensly</b>
+      <span>Respuestas al instante · equipo en horario hábil</span>
+    </header>
+
+    <div class="log" #log aria-live="polite">
+      @for (m of messages(); track $index) {
+        <p class="msg" [class.user]="m.role === 'user'">{{ m.content }}</p>
+      }
+      @if (messages().length === 1) {
+        <div class="chips">
+          @for (s of sugerencias; track s) {
+            <button type="button" (click)="send(s)">{{ s }}</button>
+          }
+        </div>
+      }
+      @if (busy() && !showLead()) { <p class="msg typing">Escribiendo…</p> }
+
+      @if (showLead()) {
+        <form class="lead" (ngSubmit)="sendLead()" novalidate>
+          <b>Te contactamos en menos de 2 horas hábiles</b>
+          <label>Nombre<input name="nombre" [(ngModel)]="lead.nombre" maxlength="100" autocomplete="name" required></label>
+          <label>Correo<input name="email" type="email" [(ngModel)]="lead.email" maxlength="150" autocomplete="email" required></label>
+          <label>Empresa (opcional)<input name="empresa" [(ngModel)]="lead.empresa" maxlength="100" autocomplete="organization"></label>
+          <label>¿En qué te ayudamos?<textarea name="mensaje" [(ngModel)]="lead.mensaje" maxlength="1000" rows="2" required></textarea></label>
+          @if (leadError) { <p class="err" role="alert">{{ leadError }}</p> }
+          <button type="submit" class="primary" [disabled]="busy()">Enviar datos</button>
+        </form>
+      }
+    </div>
+
+    <div class="links">
+      @if (!showLead() && !leadSent()) {
+        <button type="button" (click)="showLead.set(true)">Hablar con una persona</button>
+      }
+      <a [href]="whatsapp" target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+
+    <form class="composer" (ngSubmit)="send()">
+      <input name="draft" [(ngModel)]="draft" maxlength="1000" placeholder="Escribe tu pregunta…"
+             aria-label="Mensaje" autocomplete="off">
+      <button type="submit" class="primary" [disabled]="busy() || !draft.trim()">Enviar</button>
+    </form>
+  </section>
+}

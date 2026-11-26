@@ -13,6 +13,7 @@ import { FacturaProcesamientoResult } from '../strategies/factura-procesar.strat
 import { IExportStrategy } from '../interfaces/export-strategy.interface';
 import { EXPORT_STRATEGY } from '../registro-gastos.tokens';
 import { Response } from 'express';
+import { AuditoriaService } from '../../auditoria/auditoria.service';
 
 @Controller("registro-gastos")
 @UseGuards(JwtAuthGuard, RolesGuard)
@@ -21,6 +22,7 @@ export class RegistroGastosController {
     constructor(
         private readonly registroGastosService: RegistroGastosService,
         @Inject(EXPORT_STRATEGY) private readonly exportStrategy: IExportStrategy,
+        private readonly auditoria: AuditoriaService,
     ) {}
 
     //===================== PROCESAMIENTO DE FACTURA (OCR) & QR =====================
@@ -41,6 +43,7 @@ export class RegistroGastosController {
             })
         )
         files: Express.Multer.File[],
+        @CurrentUser() user: CurrentUserPayload,
         @Body('clientQrData') clientQrData?: string,
     ): Promise<any> { // Use 'any' or explicit interface to bypass strict class serialization issues
 
@@ -49,7 +52,12 @@ export class RegistroGastosController {
         }
 
         const buffers = files.map(f => f.buffer);
+        const inicio  = Date.now();
         const result  = await this.registroGastosService.processInvoice(buffers, clientQrData || undefined);
+        // KPI "tiempo de procesamiento ≤ 15 s" (Informe §9.1)
+        void this.auditoria.registrar(user.organizationId, user.userId, 'FACTURA_PROCESADA', {
+            ms: Date.now() - inicio, imagenes: files.length, origen: result.origenExtraccion ?? null,
+        });
 
         return {
             message: `Factura procesada exitosamente (${files.length} imagen${files.length > 1 ? 'es' : ''})`,
@@ -146,6 +154,7 @@ export class RegistroGastosController {
     ): Promise<FacturaEntity>{
         const organizacionId = user.organizationId;
         const factura: FacturaEntity = await this.registroGastosService.createFactura(organizacionId, user.userId, dto);
+        void this.auditoria.registrar(organizacionId, user.userId, 'FACTURA_CREADA', { facturaId: factura.id, monto: dto.monto });
         return new FacturaEntity(factura);
     }
 
@@ -178,6 +187,10 @@ export class RegistroGastosController {
         @Body() dto: UpdateFacturaDto,
     ): Promise<FacturaEntity> {
         const factura: FacturaEntity = await this.registroGastosService.updateFactura(id, user.organizationId, dto);
+        const accion = dto.estado === 'APROBADO' ? 'FACTURA_APROBADA' : dto.estado === 'RECHAZADO' ? 'FACTURA_RECHAZADA' : 'FACTURA_EDITADA';
+        void this.auditoria.registrar(user.organizationId, user.userId, accion, {
+            facturaId: id, ...(dto.motivoRechazo ? { motivo: dto.motivoRechazo } : {}),
+        });
         return new FacturaEntity(factura);
     }
 

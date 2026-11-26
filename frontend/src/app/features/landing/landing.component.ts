@@ -2,6 +2,7 @@ import { Component, HostListener, AfterViewInit, OnDestroy, ElementRef, NgZone }
 import { RouterLink, Router } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { FlowFigureComponent } from './flow-figure/flow-figure.component';
+import { ChatbotComponent, WHATSAPP_URL } from '../../shared/chatbot/chatbot.component';
 
 type ScanMode = 'qr' | 'ia';
 type RoleKey = 'empleado' | 'contador' | 'superadmin';
@@ -22,7 +23,7 @@ const SCAN_LOG: Record<ScanMode, string[]> = {
 @Component({
   selector: 'app-landing',
   standalone: true,
-  imports: [RouterLink, FormsModule, FlowFigureComponent],
+  imports: [RouterLink, FormsModule, FlowFigureComponent, ChatbotComponent],
   templateUrl: './landing.component.html',
   styleUrl: './landing.component.css',
 })
@@ -33,6 +34,7 @@ export class LandingComponent implements AfterViewInit, OnDestroy {
   email = '';
   emailError = false;
   readonly year = new Date().getFullYear();
+  readonly whatsapp = WHATSAPP_URL;
 
   readonly navItems = [
     { id: 'como-funciona', label: 'Cómo funciona' },
@@ -111,9 +113,9 @@ export class LandingComponent implements AfterViewInit, OnDestroy {
 
   // ponytail: copia de PLAN_PRICES en backend/src/modules/suscripciones/controllers/suscripciones.controller.ts; mover a un endpoint público si los precios cambian seguido
   readonly plans = [
-    { key: 'basic', name: 'Basic', price: 1, note: 'Para equipos pequeños que empiezan a ordenar sus facturas.' },
-    { key: 'pro', name: 'Pro', price: 5, note: 'Para empresas con varios empleados registrando gastos cada semana.', featured: true },
-    { key: 'premium', name: 'Premium', price: 10, note: 'Para organizaciones con más volumen de facturas y usuarios.' },
+    { key: 'basic', name: 'Básico', price: 15, note: 'Para equipos pequeños o para tus finanzas personales.' },
+    { key: 'pro', name: 'Profesional', price: 50, note: 'Para empresas en crecimiento con varios equipos.', featured: true },
+    { key: 'premium', name: 'Empresarial', price: 99.99, note: 'Para organizaciones con alto volumen de facturación.' },
   ];
 
   private static readonly CYCLE = 6.4;                // s por vuelta completa

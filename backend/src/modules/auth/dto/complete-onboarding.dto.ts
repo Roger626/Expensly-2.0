@@ -1,4 +1,4 @@
-import { ValidateNested, IsNotEmpty, IsString, IsEmail, MinLength } from 'class-validator';
+import { ValidateNested, IsNotEmpty, IsString, IsEmail, MinLength, IsOptional, IsIn, ValidateIf } from 'class-validator';
 import { Type } from 'class-transformer';
 import { OnboardingCompanyDto } from './onboarding-company.dto';
 
@@ -18,10 +18,16 @@ export class AdminUserDto {
 }
 
 export class CompleteOnboardingDto {
+  /** EMPRESA (default) o PERSONAL: persona natural, sin RUC (Informe §5.2, modo personal). */
+  @IsOptional()
+  @IsIn(['EMPRESA', 'PERSONAL'], { message: 'El tipo debe ser EMPRESA o PERSONAL' })
+  tipo?: 'EMPRESA' | 'PERSONAL';
+
+  @ValidateIf((o) => o.tipo !== 'PERSONAL')
   @ValidateNested()
   @Type(() => OnboardingCompanyDto)
   @IsNotEmpty({ message: 'Datos de la empresa son requeridos' })
-  company: OnboardingCompanyDto;
+  company?: OnboardingCompanyDto;
 
   @ValidateNested()
   @Type(() => AdminUserDto)

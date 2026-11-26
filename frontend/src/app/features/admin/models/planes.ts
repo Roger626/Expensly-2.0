@@ -10,9 +10,9 @@ export interface Plan {
 }
 
 export const PLANES: Plan[] = [
-  { key: 'basic', nombre: 'Basic', precio: 1, para: 'Equipos pequeños que empiezan a ordenar sus facturas.' },
-  { key: 'pro', nombre: 'Pro', precio: 5, para: 'Empresas con varios empleados registrando gastos cada semana.' },
-  { key: 'premium', nombre: 'Premium', precio: 10, para: 'Organizaciones con más volumen de facturas y usuarios.' },
+  { key: 'basic', nombre: 'Básico', precio: 15, para: 'Equipos pequeños o uso individual de finanzas personales.' },
+  { key: 'pro', nombre: 'Profesional', precio: 50, para: 'Empresas en crecimiento con varios equipos.' },
+  { key: 'premium', nombre: 'Empresarial', precio: 99.99, para: 'Organizaciones con alto volumen de facturación.' },
 ];
 
 export const planDe = (key: string | null | undefined): Plan => PLANES.find((p) => p.key === key) ?? PLANES[1];

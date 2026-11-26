@@ -213,7 +213,7 @@
   <section id="precios" class="pricing">
     <div class="wrap">
       <h2>Precios en dólares, por organización</h2>
-      <p class="section-lead">Tu organización empieza en periodo de prueba. Eliges el plan después, desde la sección Cuenta.</p>
+      <p class="section-lead">Todos los planes empiezan con 14 días de prueba gratis. Eliges el plan después, desde la sección Cuenta.</p>
 
       <div class="plans">
         @for (p of plans; track p.key) {
@@ -241,6 +241,12 @@
           <li>Pago con tarjeta a través de PagueloFácil</li>
         </ul>
       </div>
+
+      <div class="included personal">
+        <h3>¿Es para ti y no para una empresa?</h3>
+        <p class="plan-note">El mismo flujo sirve para tus finanzas personales: fotografía tus recibos y Expensly los clasifica en Alimentación, Transporte, Salud y más, sin RUC ni contador. Usa el plan Básico.</p>
+        <a routerLink="/auth/onboarding" [queryParams]="{ tipo: 'personal' }" class="btn btn-outline">Crear cuenta personal</a>
+      </div>
     </div>
   </section>
 
@@ -249,6 +255,18 @@
     <div class="wrap faq-grid">
       <h2>Preguntas frecuentes</h2>
       <div class="faq-list">
+        <details>
+          <summary>¿Hay prueba gratuita?</summary>
+          <p>Sí. Toda cuenta nueva tiene 14 días de prueba sin costo y sin tarjeta. Al terminar eliges Básico (US$ 15), Profesional (US$ 50) o Empresarial (US$ 99.99) al mes.</p>
+        </details>
+        <details>
+          <summary>¿Cuánto tarda en procesar una factura?</summary>
+          <p>Entre 5 y 15 segundos por comprobante. Si trae QR los datos vienen directo de la DGI; si no, la IA los extrae y tú solo confirmas.</p>
+        </details>
+        <details>
+          <summary>¿Puedo usarlo para mis gastos personales?</summary>
+          <p>Sí. Al crear la cuenta elige «Uso personal»: no pide RUC, trae categorías como Alimentación, Transporte y Salud, y tus facturas quedan registradas sin pasar por auditoría.</p>
+        </details>
         <details>
           <summary>¿Qué pasa si la factura no tiene código QR?</summary>
           <p>La foto se envía a extracción con IA. Expensly completa emisor, RUC, fecha y montos, y la factura queda marcada para que el contador revise los campos antes de aprobar.</p>
@@ -273,6 +291,10 @@
           <summary>Olvidé mi contraseña, ¿qué hago?</summary>
           <p>Usa <a routerLink="/auth/forgot-password">Recuperar contraseña</a>. Te llega un enlace de un solo uso a tu correo.</p>
         </details>
+        <details>
+          <summary>¿Cómo contacto a soporte o pido una demo?</summary>
+          <p>Escríbele al asistente del sitio (abajo a la derecha), por <a [href]="whatsapp" target="_blank" rel="noopener">WhatsApp</a> o a hola&#64;expensly.com. Respondemos en menos de 2 horas hábiles.</p>
+        </details>
       </div>
     </div>
   </section>
@@ -280,7 +302,7 @@
   <!-- ═════════ CTA FINAL ═════════ -->
   <section class="closing">
     <div class="wrap closing-inner">
-      <h2>Empieza con las facturas de este mes.</h2>
+      <h2>Tu factura, procesada en segundos.</h2>
       <div class="closing-actions">
         <a routerLink="/auth/onboarding" class="btn btn-light">Crear cuenta</a>
         <a routerLink="/auth/login" class="btn btn-ghost-light">Iniciar sesión</a>
@@ -295,7 +317,7 @@
       <a routerLink="/" class="logo">
         Expensly
       </a>
-      <p>Gestión de gastos y facturas electrónicas para empresas en Panamá.</p>
+      <p>Gestión de gastos y facturas electrónicas para empresas y personas en Panamá.</p>
     </div>
     <nav class="foot-col" aria-label="Producto">
       <h3>Producto</h3>
@@ -312,8 +334,11 @@
     <div class="foot-col">
       <h3>Contacto</h3>
       <a href="mailto:hola&#64;expensly.com">hola&#64;expensly.com</a>
+      <a [href]="whatsapp" target="_blank" rel="noopener">WhatsApp</a>
       <span>Ciudad de Panamá</span>
     </div>
   </div>
   <div class="wrap foot-base">© {{ year }} Expensly</div>
 </footer>
+
+<app-chatbot />

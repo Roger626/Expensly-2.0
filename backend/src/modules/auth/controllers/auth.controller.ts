@@ -58,10 +58,9 @@ export class AuthController {
     async completeOnboarding(
         @Body(ValidationPipe) dto: CompleteOnboardingDto
     ): Promise<OnboardingResponseEntity> {
-        const result = await this.onboardingService.createOrganizationWithAdmin(
-            dto.company,
-            dto.admin
-        );
+        const result = dto.tipo === 'PERSONAL'
+            ? await this.onboardingService.createPersonalAccount(dto.admin)
+            : await this.onboardingService.createOrganizationWithAdmin(dto.company!, dto.admin);
 
         return plainToInstance(OnboardingResponseEntity, {
             organization: plainToInstance(OrganizationEntity, {

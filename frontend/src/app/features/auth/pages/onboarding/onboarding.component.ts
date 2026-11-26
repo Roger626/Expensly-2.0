@@ -25,6 +25,7 @@ export class OnboardingComponent implements OnInit {
   // Success modal
   showSuccessModal = false;
   orgName = '';
+  personal = false;
 
   // Step info
   public steps = [
@@ -99,7 +100,9 @@ export class OnboardingComponent implements OnInit {
         try {
           const response = await lastValueFrom(this.onboardingService.submitOnboardingData());
           this.authService.saveSession(response.authData);
-          this.orgName = this.onboardingService.getCurrentData().step1.companyNombre;
+          const d = this.onboardingService.getCurrentData();
+          this.personal = d.step1.tipo === 'PERSONAL';
+          this.orgName = this.personal ? d.step2.nombre : d.step1.companyNombre;
           this.showSuccessModal = true;
         } catch (error: any) {
           const status = error?.status;

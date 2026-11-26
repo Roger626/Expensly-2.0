@@ -23,7 +23,7 @@
 <!-- ── Modal de éxito al completar el onboarding ──────────────── -->
 <app-modal
   [visible]="showSuccessModal"
-  title="¡Empresa registrada!"
+  [title]="personal ? '¡Cuenta personal creada!' : '¡Empresa registrada!'"
   [subtitle]="orgName"
   variant="success"
   size="sm"
@@ -33,12 +33,12 @@
   <div modal-body>
     <div class="onboarding-success-body">
       <p class="ob-success-msg">
-        Tu organización ha sido creada exitosamente. Ya puedes comenzar a registrar y gestionar tus facturas.
+        {{ personal ? 'Tu espacio personal está listo.' : 'Tu organización ha sido creada exitosamente.' }} Ya puedes comenzar a registrar y gestionar tus facturas.
       </p>
       <ul class="ob-success-list">
         <li>
           <app-icon name="check-circle-bold-duotone" class="ob-check" />
-          Perfil de empresa guardado
+          {{ personal ? 'Categorías personales listas' : 'Perfil de empresa guardado' }}
         </li>
         <li>
           <app-icon name="check-circle-bold-duotone" class="ob-check" />

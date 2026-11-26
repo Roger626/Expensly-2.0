@@ -6,12 +6,29 @@ import {
   OnChanges,
   Output,
   SimpleChanges,
+  inject,
 } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { environment } from '../../../environments/environment';
 import { IconComponent } from '../icon/icon.component';
 import { initials, longDate, money } from '../format/format';
 import { FormsModule } from '@angular/forms';
 import { FacturaViewComponent } from '../factura-view/factura-view.component';
 import { Factura } from '../../features/registro-factura/models/factura.model';
+
+export interface HistorialItem {
+  accion: string;
+  fecha: string;
+  detalle?: { motivo?: string } | null;
+  usuarios?: { nombre_completo: string } | null;
+}
+
+const ACCION_LABEL: Record<string, string> = {
+  FACTURA_CREADA: 'Registró la factura',
+  FACTURA_APROBADA: 'Aprobó',
+  FACTURA_RECHAZADA: 'Rechazó',
+  FACTURA_EDITADA: 'Editó los datos',
+};
 
 export interface AuditApproveEvent {
   facturaId: string;
@@ -42,6 +59,9 @@ export class InvoiceAuditModalComponent implements OnChanges {
   @Output() reject  = new EventEmitter<AuditRejectEvent>();
 
   // ─ Estado interno ─────────────────────────────────────────────────────────
+  private http = inject(HttpClient);
+  historial: HistorialItem[] = [];
+  readonly accionLabel = (a: string) => ACCION_LABEL[a] ?? a;
   showRejectForm  = false;
   motivoRechazo   = '';
   isSaving        = false;
@@ -90,6 +110,7 @@ export class InvoiceAuditModalComponent implements OnChanges {
   ngOnChanges(changes: SimpleChanges): void {
     if (changes['currentIndex'] || changes['isOpen']) {
       this.resetRejectForm();
+      this.loadHistorial();
     }
     if (changes['isOpen'] && this.isOpen) {
       document.body.style.overflow = 'hidden';
@@ -103,6 +124,7 @@ export class InvoiceAuditModalComponent implements OnChanges {
     if (this.hasPrev) {
       this.currentIndex--;
       this.resetRejectForm();
+      this.loadHistorial();
     }
   }
 
@@ -110,6 +132,7 @@ export class InvoiceAuditModalComponent implements OnChanges {
     if (this.hasNext) {
       this.currentIndex++;
       this.resetRejectForm();
+      this.loadHistorial();
     }
   }
 
@@ -188,6 +211,17 @@ export class InvoiceAuditModalComponent implements OnChanges {
   }
 
   // ─ Helpers ────────────────────────────────────────────────────────────────
+  /** Registro de acciones de la factura: quién hizo qué y cuándo. */
+  private loadHistorial(): void {
+    this.historial = [];
+    const id = this.invoice?.facturaId;
+    if (!this.isOpen || !id) return;
+    this.http.get<HistorialItem[]>(`${environment.apiUrl}/auditoria/factura/${id}`).subscribe({
+      next: (h) => { if (this.invoice?.facturaId === id) this.historial = h; },
+      error: () => {},
+    });
+  }
+
   private resetRejectForm(): void {
     this.showRejectForm = false;
     this.motivoRechazo  = '';

@@ -56,6 +56,8 @@ services:
       BREVO_USER: ${BREVO_USER}
       BREVO_PASS: ${BREVO_PASS}
       MAIL_FROM: ${MAIL_FROM}
+      SOPORTE_EMAIL: ${SOPORTE_EMAIL:-hola@expensly.com}
+      LANDING_URL: ${LANDING_URL:-}
       MAIL_USER: ${MAIL_USER}
       MAIL_PASS: ${MAIL_PASS}
       PAGUELO_CCLW: ${PAGUELO_CCLW}

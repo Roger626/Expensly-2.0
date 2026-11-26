@@ -380,6 +380,8 @@ h2 {
 .plan-note { color: var(--muted); font-size: 15px; flex: 1; margin-bottom: 24px; }
 .included { margin-top: 40px; display: grid; grid-template-columns: 220px 1fr; gap: 32px; }
 .included h3 { font-size: 17px; font-weight: 700; }
+.included.personal { grid-template-columns: 220px 1fr auto; align-items: center; }
+.included.personal .btn { white-space: nowrap; }
 .included ul { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px 32px; }
 .included li { position: relative; padding-left: 26px; font-size: 15.5px; }
 .included li::before {
@@ -445,6 +447,7 @@ h2 {
   .roles-grid, .faq-grid { gap: 32px; }
   .plans { grid-template-columns: 1fr; }
   .included { grid-template-columns: 1fr; gap: 16px; }
+  .included.personal { grid-template-columns: 1fr; justify-items: start; }
   .foot-grid { grid-template-columns: 1fr 1fr; }
 }
 

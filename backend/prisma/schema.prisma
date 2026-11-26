@@ -91,6 +91,8 @@ model organizaciones {
   ruc              String           @unique @db.VarChar(50)
   dv               String           @db.VarChar(10)
   plan_suscripcion String?          @default("Trial") @db.VarChar(50)
+  /// EMPRESA (flujo con auditoría) o PERSONAL (finanzas personales: 1 usuario, facturas auto-aprobadas)
+  tipo             String           @default("EMPRESA") @db.VarChar(20)
   trial_inicia_en  DateTime?        @db.Timestamptz(6)
   trial_termina_en DateTime?        @db.Timestamptz(6)
   fecha_registro   DateTime?        @default(now()) @db.Timestamptz(6)

@@ -12,6 +12,7 @@ export class OnboardingService {
     private readonly route = inject(ActivatedRoute);
     private onboardingDataSubject = new BehaviorSubject<OnboardingData>({
         step1: {
+            tipo: 'EMPRESA',
             companyNombre: '',
             ruc: '',
             dv: ''
@@ -46,6 +47,13 @@ export class OnboardingService {
 
         // Read plan from query param (set by landing CTA: ?plan=basic|pro|premium)
         const planFromQuery = this.route.snapshot.queryParamMap.get('plan');
+
+        if (step1.tipo === 'PERSONAL') {
+            return this.http.post<OnboardingResponse>(this.apiUrl, {
+                tipo: 'PERSONAL',
+                admin: { name: step2.nombre, email: step2.email, password: step2.password },
+            });
+        }
 
         const payload = {
             company: {

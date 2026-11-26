@@ -203,14 +203,14 @@ describe('SuscripcionesController', () => {
   // ── POST /suscripciones/crear-enlace-pago (slice-4 refactor + Fix 2/5) ──
 
   describe('POST /suscripciones/crear-enlace-pago', () => {
-    it('delegates to pagoService.crearEnlacePago with monto derived from org plan (pro=$5)', async () => {
+    it('delegates to pagoService.crearEnlacePago with monto derived from org plan (pro=$50)', async () => {
       const user = mockUser();
 
       await controller.crearEnlacePago(user);
 
       expect(mockPagoService.crearEnlacePago).toHaveBeenCalledWith({
-        monto: 5, // pro = $5 — from org's actual plan
-        descripcion: 'Plan Pro - Expensly',
+        monto: 50, // pro = $50 — from org's actual plan
+        descripcion: 'Plan Profesional - Expensly',
         returnUrl: 'http://localhost:4200/cuenta/facturacion/checkout',
         parm1: 'pro',
       });
@@ -239,11 +239,11 @@ describe('SuscripcionesController', () => {
       await controller.crearEnlacePago(user);
 
       expect(mockPagoService.crearEnlacePago).toHaveBeenCalledWith(
-        expect.objectContaining({ monto: 1, descripcion: 'Plan Basic - Expensly' }),
+        expect.objectContaining({ monto: 15, descripcion: 'Plan Básico - Expensly' }),
       );
     });
 
-    it('resolves monto=$10 when org is on premium plan', async () => {
+    it('resolves monto=$99.99 when org is on premium plan', async () => {
       mockSuscripcionesService.obtenerActual.mockResolvedValueOnce({
         plan: 'premium',
         estado: 'Activa',
@@ -255,7 +255,7 @@ describe('SuscripcionesController', () => {
       await controller.crearEnlacePago(user);
 
       expect(mockPagoService.crearEnlacePago).toHaveBeenCalledWith(
-        expect.objectContaining({ monto: 10, descripcion: 'Plan Premium - Expensly' }),
+        expect.objectContaining({ monto: 99.99, descripcion: 'Plan Empresarial - Expensly' }),
       );
     });
 
@@ -271,7 +271,7 @@ describe('SuscripcionesController', () => {
       await controller.crearEnlacePago(user);
 
       expect(mockPagoService.crearEnlacePago).toHaveBeenCalledWith(
-        expect.objectContaining({ monto: 5, descripcion: 'Plan Pro - Expensly', parm1: 'pro' }),
+        expect.objectContaining({ monto: 50, descripcion: 'Plan Profesional - Expensly', parm1: 'pro' }),
       );
     });
 
@@ -343,7 +343,7 @@ describe('SuscripcionesController', () => {
 
       // Should fall back to pro ($5) instead of crashing
       expect(mockPagoService.crearEnlacePago).toHaveBeenCalledWith(
-        expect.objectContaining({ monto: 5, descripcion: 'Plan Pro - Expensly' }),
+        expect.objectContaining({ monto: 50, descripcion: 'Plan Profesional - Expensly' }),
       );
     });
   });

@@ -1,4 +1,5 @@
 import { Injectable, ConflictException, BadRequestException, Inject } from '@nestjs/common';
+import { randomUUID } from 'crypto';
 import type { IAuthRepository } from '../interfaces/iauth.repository';
 import { OnboardingCompanyDto } from '../dto/onboarding-company.dto';
 import { RegisterUserDto } from '../dto/register-user.dto';
@@ -20,6 +21,9 @@ const DEFAULT_CATEGORIES = [
     { nombre: 'Gastos de Viaje', codigo_contable: '500' },
 ];
 
+const PERSONAL_CATEGORIES = ['Alimentación', 'Transporte', 'Salud', 'Hogar', 'Entretenimiento', 'Educación', 'Otros']
+    .map((nombre) => ({ nombre, codigo_contable: null }));
+
 @Injectable()
 export class OnboardingService {
     constructor(
@@ -38,6 +42,7 @@ export class OnboardingService {
             email: string;
             password: string;
         },
+        tipo: 'EMPRESA' | 'PERSONAL' = 'EMPRESA',
     ): Promise<OnboardingResponse> {
         const [existingOrg, existingUser] = await Promise.all([
             this.authRepository.existsOrganizationByRuc(companyDto.ruc),
@@ -74,6 +79,7 @@ export class OnboardingService {
                     ruc: companyDto.ruc,
                     dv: companyDto.dv,
                     plan_suscripcion: plan,
+                    tipo,
                     trial_inicia_en: trialIniciaEn,
                     trial_termina_en: trialTerminaEn,
                 },
@@ -81,7 +87,7 @@ export class OnboardingService {
 
             // 2. Create default categories
             await tx.categorias.createMany({
-                data: DEFAULT_CATEGORIES.map((cat) => ({
+                data: (tipo === 'PERSONAL' ? PERSONAL_CATEGORIES : DEFAULT_CATEGORIES).map((cat) => ({
                     ...cat,
                     organizacion_id: org.id,
                 })),
@@ -119,6 +125,18 @@ export class OnboardingService {
     }
 
     // ==================== Operaciones de Organización ====================
+
+    /**
+     * Modo personal: organización de una sola persona, sin RUC real. Se genera
+     * un identificador único para cumplir la restricción UNIQUE de `ruc`.
+     */
+    async createPersonalAccount(adminData: { name: string; email: string; password: string }): Promise<OnboardingResponse> {
+        return this.createOrganizationWithAdmin(
+            { razonSocial: adminData.name, ruc: `PERSONAL-${randomUUID()}`, dv: '0', subscripcion: 'basic' },
+            adminData,
+            'PERSONAL',
+        );
+    }
 
     async getOrganizationById(organizationId: string): Promise<organizaciones> {
         const organization = await this.authRepository.findOrganizationById(organizationId);

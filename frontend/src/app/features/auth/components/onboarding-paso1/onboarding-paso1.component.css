@@ -104,3 +104,14 @@ app-input {
 .login-link a:hover {
   text-decoration: underline;
 }
+/* --- Selector empresa / personal --- */
+.tipo { border: 0; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+.tipo legend { font-size: 0.9rem; font-weight: 600; color: var(--ink); margin-bottom: 0.5rem; padding: 0; }
+.tipo label { display: grid; gap: 0.2rem; padding: 0.85rem 1rem; border: 1px solid var(--line, #DADCE0); border-radius: 10px; cursor: pointer; }
+.tipo label.on { border-color: var(--blue, #1A73E8); background: var(--blue-soft, #E8F0FE); }
+.tipo input { position: absolute; opacity: 0; pointer-events: none; }
+.tipo label:has(input:focus-visible) { outline: 3px solid var(--blue, #1A73E8); outline-offset: 2px; }
+.tipo b { font-size: 0.95rem; color: var(--ink); }
+.tipo span { font-size: 0.8rem; color: var(--muted); line-height: 1.35; }
+.tipo-note { font-size: 0.9rem; }
+@media (max-width: 420px) { .tipo { grid-template-columns: 1fr; } }

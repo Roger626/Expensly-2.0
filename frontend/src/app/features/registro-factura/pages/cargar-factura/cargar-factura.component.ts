@@ -14,11 +14,12 @@ import { IconComponent } from '../../../../shared/icon/icon.component';
 import { AuthService } from '../../../auth/services/auth.service';
 import { Role } from '../../../../core/models/roles.enum';
 import { money } from '../../../../shared/format/format';
+import { CsatComponent } from '../../../../shared/csat/csat.component';
 
 @Component({
   selector: 'app-cargar-factura',
   standalone: true,
-  imports: [RouterLink, CargarArchivoComponent, FacturaFormComponent, FacturaViewComponent, IconComponent],
+  imports: [RouterLink, CargarArchivoComponent, FacturaFormComponent, FacturaViewComponent, IconComponent, CsatComponent],
   templateUrl: './cargar-factura.component.html',
   styleUrl: './cargar-factura.component.css'
 })
@@ -47,7 +48,7 @@ export class CargarFacturaComponent implements OnInit, OnDestroy {
   readonly money = money;
 
   /** Factura recién guardada (paso 3). */
-  guardada: { proveedor: string; total: number } | null = null;
+  guardada: { proveedor: string; total: number; aprobada?: boolean } | null = null;
 
   get paso(): 1 | 2 | 3 {
     return this.guardada ? 3 : this.resultadoOCR ? 2 : 1;
@@ -152,10 +153,11 @@ export class CargarFacturaComponent implements OnInit, OnDestroy {
     this.isSaving = true;
 
     this.registroFacturaService.createFactura(dto).subscribe({
-      next: () => {
+      next: (f) => {
         this.isSaving = false;
-        this.guardada = { proveedor: dto.nombreProveedor, total: dto.monto };
-        this.toast.success('Factura guardada', 'Quedó pendiente de aprobación.');
+        const aprobada = f?.estado === 'APROBADO'; // modo personal: nace aprobada
+        this.guardada = { proveedor: dto.nombreProveedor, total: dto.monto, aprobada };
+        this.toast.success('Factura guardada', aprobada ? 'Quedó registrada.' : 'Quedó pendiente de aprobación.');
       },
       error: (error) => {
         const msg = error?.error?.message ?? 'Error al guardar la factura. Intente nuevamente.';

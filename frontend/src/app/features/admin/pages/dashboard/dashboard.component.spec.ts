@@ -1,5 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
+import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { BehaviorSubject, of, throwError } from 'rxjs';
 import { signal } from '@angular/core';
 
@@ -62,6 +64,8 @@ describe('AdminDashboardPageComponent', () => {
       imports: [AdminDashboardPageComponent],
       providers: [
         provideRouter([]),
+        provideHttpClient(),
+        provideHttpClientTesting(),
         { provide: AdminFacadeService, useValue: facadeMock },
         {
           provide: AuthService,

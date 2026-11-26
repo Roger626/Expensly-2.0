@@ -1,5 +1,7 @@
 export interface OnboardingData {
     step1: {
+        /** EMPRESA (flujo con auditoría) o PERSONAL (finanzas personales, sin RUC). */
+        tipo?: 'EMPRESA' | 'PERSONAL';
         companyNombre: string;
         ruc: string;
         dv: string;

@@ -15,11 +15,12 @@
   <section class="done ui-panel" role="status">
     <app-icon name="check-circle-bold-duotone" class="done-ico" />
     <h2>Factura guardada</h2>
-    <p><b>{{ guardada.proveedor }}</b> por <b class="num">{{ money(guardada.total) }}</b> quedó pendiente de aprobación.</p>
+    <p><b>{{ guardada.proveedor }}</b> por <b class="num">{{ money(guardada.total) }}</b> {{ guardada.aprobada ? 'quedó registrada.' : 'quedó pendiente de aprobación.' }}</p>
     <div class="done-actions">
       <button type="button" class="ui-btn ui-btn--primary" (click)="limpiarEstadoPadre()"><app-icon name="camera-add-linear" /> Subir otra</button>
       <a class="ui-btn ui-btn--outline" [routerLink]="listaUrl">Ver facturas</a>
     </div>
+    <app-csat />
   </section>
 }
 

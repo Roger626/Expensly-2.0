@@ -9,6 +9,8 @@ import { RegistroGastosModule } from './modules/registro-gastos/registro-gastos.
 import { SuscripcionesModule } from './modules/suscripciones/suscripciones.module';
 import { MailModule } from './infrastructure/mail/mail.module';
 import { TasksModule } from './infrastructure/tasks/tasks.module';
+import { ChatbotModule } from './modules/chatbot/chatbot.module';
+import { AuditoriaModule } from './modules/auditoria/auditoria.module';
 
 
 @Module({
@@ -28,6 +30,8 @@ import { TasksModule } from './infrastructure/tasks/tasks.module';
     RegistroGastosModule,
     SuscripcionesModule,
     TasksModule,
+    ChatbotModule,
+    AuditoriaModule,
   ],
   controllers: [],
   providers: [

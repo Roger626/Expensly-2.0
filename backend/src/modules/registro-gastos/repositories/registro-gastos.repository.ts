@@ -74,6 +74,8 @@ export class RegistroGastosRepository implements IRegistroGastosRepository {
     // ==================== Operaciones de Creación ====================
 
     async createFactura(organizacionId: string, usuarioId: string, dto: CreateFacturaDto): Promise<FacturaEntity> {
+        // Modo personal: no hay contador que audite, la factura nace aprobada.
+        const org = await this.prisma.organizaciones.findUnique({ where: { id: organizacionId }, select: { tipo: true } });
         const factura = await this.prisma.facturas.create({
             data: {
                 organizacion_id: organizacionId,
@@ -88,7 +90,7 @@ export class RegistroGastosRepository implements IRegistroGastosRepository {
                 nombre_proveedor: dto.nombreProveedor,
                 numero_factura: dto.numeroFactura,
                 cufe: dto.cufe,
-                estado: 'PENDIENTE',
+                estado: org?.tipo === 'PERSONAL' ? 'APROBADO' : 'PENDIENTE',
                 origen_extraccion: dto.origenExtraccion ?? null,
                 confianza_extraccion: dto.confianzaExtraccion ?? undefined,
                 factura_tags: dto.facturaTags && dto.facturaTags.length > 0

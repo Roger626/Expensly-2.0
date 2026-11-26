@@ -5,6 +5,21 @@
     </header>
 
     <form [formGroup]="onboardingForm" class="form-layout" (ngSubmit)="onNext()">
+        <fieldset class="tipo">
+            <legend>¿Cómo usarás Expensly?</legend>
+            <label [class.on]="!personal">
+                <input type="radio" formControlName="tipo" value="EMPRESA">
+                <b>Mi empresa</b>
+                <span>Empleados registran, el contador aprueba.</span>
+            </label>
+            <label [class.on]="personal">
+                <input type="radio" formControlName="tipo" value="PERSONAL">
+                <b>Uso personal</b>
+                <span>Controla tus propios gastos, sin RUC.</span>
+            </label>
+        </fieldset>
+
+        @if (!personal) {
         <app-input
             formControlName="companyNombre"
             label="Nombre legal de la empresa"
@@ -24,6 +39,9 @@
                 placeholder="Ej: 1"
             ></app-input>
         </div>
+        } @else {
+        <p class="tipo-note">Crearemos tu espacio personal con categorías como Alimentación, Transporte y Salud. Tus facturas quedan registradas sin pasar por auditoría.</p>
+        }
         
         <div class="actions">
             <button type="submit" class="next-btn" [disabled]="!onboardingForm.valid">Continuar</button>
